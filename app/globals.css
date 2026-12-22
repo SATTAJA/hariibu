@@ -1,26 +1,141 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8dde3;
+  --background-2: #fbe8de;
+  --card: #fff9f5;
+  --foreground: #a65d70;
+  --muted: #9c7777;
+  --accent: #d98da3;
+  --accent-deep: #c46f8a;
+  --line: #f0d7dc;
+  --white: #fffdfb;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-2: var(--background-2);
+  --color-card: var(--card);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-line: var(--line);
+  --color-paper: var(--white);
+  --font-sans: var(--font-poppins);
+  --font-serif: var(--font-cormorant);
+  --font-script: var(--font-great-vibes);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  margin: 0;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(ellipse 900px 500px at 10% -5%, #fff3f5 0%, transparent 70%),
+    radial-gradient(ellipse 700px 500px at 90% 10%, #fdeee6 0%, transparent 70%),
+    linear-gradient(180deg, #fbe3e8 0%, #f8dde3 35%, #fbe8de 70%, #f7dbe4 100%);
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #f0c9d5;
+  color: #7a3f52;
+}
+
+.paper-texture {
+  background-color: #fffaf7;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(255, 247, 244, 0.65)),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 31px,
+      rgba(227, 193, 201, 0.18) 31px,
+      rgba(227, 193, 201, 0.18) 32px
+    );
+}
+
+.soft-shadow {
+  box-shadow:
+    0 10px 30px rgba(166, 93, 112, 0.12),
+    0 2px 8px rgba(166, 93, 112, 0.06);
+}
+
+.polaroid-shadow {
+  box-shadow:
+    0 14px 28px rgba(122, 72, 86, 0.16),
+    0 4px 10px rgba(122, 72, 86, 0.08);
+}
+
+.section-kicker {
+  letter-spacing: 0.28em;
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(4deg); }
+}
+
+@keyframes floatYSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(-3deg); }
+}
+
+@keyframes drift {
+  0% { transform: translateY(0px) translateX(0px) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.4; }
+  100% { transform: translateY(-120px) translateX(20px) rotate(25deg); opacity: 0; }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 8px 18px rgba(217, 141, 163, 0.35)); }
+  50% { transform: scale(1.06); filter: drop-shadow(0 12px 28px rgba(217, 141, 163, 0.5)); }
+}
+
+@keyframes petalFall {
+  0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.8; }
+  100% { transform: translateY(220px) translateX(40px) rotate(140deg); opacity: 0; }
+}
+
+.float-y { animation: floatY 5s ease-in-out infinite; }
+.float-y-slow { animation: floatYSlow 7s ease-in-out infinite; }
+.pulse-soft { animation: pulseSoft 2.8s ease-in-out infinite; }
+
+.grain-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.035'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+/* focus styles */
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #d98da3;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .float-y, .float-y-slow, .pulse-soft { animation: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
